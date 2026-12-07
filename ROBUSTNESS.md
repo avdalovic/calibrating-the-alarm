@@ -178,6 +178,8 @@ In the most heavily contaminated attack-labeled interval, attack observations oc
 
 These results address the non-adaptive SWaT attacks represented in the paper and do not establish robustness to threshold-aware poisoning.
 
+A per-attack comparison with the static threshold and with the self-filtered threshold frozen at attack onset, an offline replay without attack observations in the buffer, and post-attack recovery windows are reported in `results/attack_persistence/README.md`.
+
 Detailed reader-facing outputs are in `results/attack_persistence/README.md`.
 
 ## Overall Robustness Takeaway

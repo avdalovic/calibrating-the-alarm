@@ -76,3 +76,26 @@ Representative plots are provided in [`figures/`](figures/).
 
 - [`attack_persistence.csv`](attack_persistence.csv)
 - [`sustained_attacks.csv`](sustained_attacks.csv)
+
+## Per-attack comparison with static and frozen thresholds
+
+For each of the 32 attacks, recall under the self-filtered threshold is compared with recall under two thresholds evaluated on the same scores and ten model seeds: the static validation threshold, and the self-filtered threshold frozen at its value immediately before the attack begins. A third, offline replay keeps attack-labelled observations out of the buffer. It uses the labels and serves only as a diagnostic of the calibration state, not as a deployable method.
+
+- Freezing the threshold at onset changes recall on 3 of the 32 attacks, by at most 0.018.
+- The gradual attacks 8 and 31 are not separated by the scores. The static threshold detects 7.5% of attack 8, and the scores of attack 31 lie within the range of the benign scores that immediately precede it, where the static threshold alarms on every benign observation. The replay without attack observations still misses attack 31.
+- The gradual attack 2 is affected by the calibration state. Without attack observations in the buffer, its recall rises from 0 to 0.295.
+- Over the whole deployment, the replay without attack observations raises recall from 0.817 to 0.859 and FPR from 0.118 to 0.318.
+
+Per-attack values: `per_attack_comparison.csv`.
+
+## Post-attack recovery
+
+Benign FPR in the windows that follow each attack, averaged over the attacks followed by a complete benign window of that length. Windows end at the next attack or at the end of the recording.
+
+| Window | Attacks | Static | Self-filtered | Frozen at onset | Without attack updates |
+|---|---:|---:|---:|---:|---:|
+| 10 min | 23 | 0.727 | 0.156 | 0.210 | 0.426 |
+| 1 hour | 17 | 0.811 | 0.107 | 0.171 | 0.353 |
+| 10 hours (one buffer) | 3 | 0.675 | 0.084 | 0.086 | 0.187 |
+
+Values: `recovery_windows.csv`.

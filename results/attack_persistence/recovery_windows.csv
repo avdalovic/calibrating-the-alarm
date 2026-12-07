@@ -1,0 +1,13 @@
+window,attacks_with_complete_window,comparator,benign_fpr_mean
+10 min,23,static,0.7273913043478261
+10 min,23,self_filtered,0.15601449275362314
+10 min,23,frozen_at_onset,0.20963768115942027
+10 min,23,without_attack_updates,0.4260144927536232
+1 hour,17,static,0.8113562091503268
+1 hour,17,self_filtered,0.10678104575163394
+1 hour,17,frozen_at_onset,0.17060457516339864
+1 hour,17,without_attack_updates,0.35334967320261434
+10 hours (one buffer),3,static,0.6754074074074073
+10 hours (one buffer),3,self_filtered,0.08415740740740736
+10 hours (one buffer),3,frozen_at_onset,0.08648148148148145
+10 hours (one buffer),3,without_attack_updates,0.18701851851851847
