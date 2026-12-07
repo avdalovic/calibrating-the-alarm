@@ -18,9 +18,9 @@ Unless explicitly stated otherwise:
 - Adaptive targets: `alpha = 0.01`, buffer `W = 3600`.
 
 Scientific limits:
-- The sampling, lambda, gamma, layers, and degraded-feedback sweeps are point estimates from fixed split/run artifacts.
-- Those sweep sections do not report multi-seed uncertainty intervals.
-- The attack-persistence analysis below aggregates across the ten paper model seeds.
+- The sampling, lambda, gamma, and layers sweeps, and the single-run degraded-feedback grid, are point estimates from fixed split/run artifacts.
+- Those sweeps do not report multi-seed uncertainty intervals.
+- The ten-seed degraded-feedback grid and the attack-persistence analysis below aggregate across the ten paper model seeds.
 - Interpretation is constrained to robustness trends, not universal guarantees.
 
 ## Sampling Rate Robustness
@@ -117,6 +117,41 @@ Parameters matched to paper setup:
 Stress axes:
 - delay `d in {60, 180, 600}`
 - feedback label flip probability `misclassify_rate in {0.0, 0.1, 0.2, 0.5}`
+
+### Ten-seed grid (Table VI of the paper)
+
+Each cell is the mean ± standard deviation across the ten paper model seeds. For a nonzero misclassification rate, each seed is first averaged over ten random draws of the mislabeled alarms. At a rate of zero no alarm is mislabeled, so each seed contributes one run.
+
+Static reference: `FPR = 0.735 ± 0.009`, `F1 = 0.253 ± 0.002`.
+
+Symmetric error. Attack alarms and benign alarms are mislabeled at the same rate.
+
+| Misclassify Rate | Delay 60 FPR | Delay 60 F1 | Delay 180 FPR | Delay 180 F1 | Delay 600 FPR | Delay 600 F1 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.0% | 0.022 ± 0.010 | 0.760 ± 0.039 | 0.019 ± 0.009 | 0.765 ± 0.034 | 0.021 ± 0.006 | 0.543 ± 0.043 |
+| 10.0% | 0.018 ± 0.007 | 0.506 ± 0.029 | 0.017 ± 0.007 | 0.504 ± 0.027 | 0.017 ± 0.007 | 0.441 ± 0.028 |
+| 20.0% | 0.018 ± 0.007 | 0.458 ± 0.027 | 0.017 ± 0.007 | 0.458 ± 0.025 | 0.018 ± 0.007 | 0.423 ± 0.029 |
+| 50.0% | 0.020 ± 0.008 | 0.399 ± 0.029 | 0.019 ± 0.008 | 0.406 ± 0.028 | 0.020 ± 0.008 | 0.405 ± 0.026 |
+
+One-sided error. Attack alarms are mislabeled as benign at the given rate, and benign alarms are always labeled correctly.
+
+| Misclassify Rate | Delay 60 FPR | Delay 60 F1 | Delay 180 FPR | Delay 180 F1 | Delay 600 FPR | Delay 600 F1 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 10.0% | 0.017 ± 0.007 | 0.506 ± 0.029 | 0.016 ± 0.007 | 0.505 ± 0.026 | 0.017 ± 0.007 | 0.440 ± 0.028 |
+| 20.0% | 0.017 ± 0.006 | 0.458 ± 0.026 | 0.016 ± 0.007 | 0.459 ± 0.024 | 0.017 ± 0.007 | 0.415 ± 0.027 |
+| 50.0% | 0.016 ± 0.007 | 0.401 ± 0.028 | 0.016 ± 0.007 | 0.404 ± 0.025 | 0.016 ± 0.007 | 0.391 ± 0.024 |
+
+Interpretation:
+FPR remains between 0.017 and 0.022 across the symmetric grid and between 0.016 and 0.017 across the one-sided grid. F1 degrades gradually with increasing feedback corruption and remains above the static reference at every delay and rate.
+
+Raw files:
+- `results/degraded_feedback/degraded_feedback_ten_seed_grid.csv` (one row per cell, mean and standard deviation)
+- `results/degraded_feedback/degraded_feedback_ten_seed_per_seed.csv` (one row per model seed and cell)
+- `results/degraded_feedback/degraded_feedback_ten_seed_per_run.csv` (one row per run)
+
+### Single-run grid
+
+The grid below is the same sweep for one trained model and one random draw of the mislabeled alarms, with symmetric error. It is a point estimate and is retained from the earlier version of this supplement.
 
 Static reference: `FPR = 0.7406`, `F1 = 0.2514`.
 

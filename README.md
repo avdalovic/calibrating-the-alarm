@@ -14,7 +14,7 @@ Adaptive calibration (self-filtered and operator-feedback ACI) remains materiall
 ## Scope and Scientific Framing
 - These are supplementary robustness checks, not a new benchmark.
 - Metrics are reported on fixed temporal splits used in the paper protocol.
-- Results are point estimates from fixed run artifacts (no multi-seed confidence intervals in this repository).
+- Unless noted, results are point estimates from fixed run artifacts. The ten-seed degraded-feedback grid and the attack-persistence analysis aggregate across the ten model seeds of the paper.
 - Unless noted, experiments reuse the same upstream detector and vary calibration settings only.
 
 ## Repository Layout
@@ -38,7 +38,7 @@ calibrating-the-alarm/
 | `results/lambda_sensitivity/` | How sensitive is self-filtered calibration to damping `lambda`? | Smooth tradeoff; best observed F1 at `lambda = 0.02`; conservative paper default `lambda = 0.01` remains strong. |
 | `results/gamma_sensitivity/` | How sensitive is operator-feedback ACI to learning rate `gamma`? | Recall is stable, FPR rises with larger `gamma`; default `gamma = 0.01` stays near the practical tradeoff region. |
 | `results/layers_robustness/` | Do conclusions hold when model depth changes (1-3 layers)? | Yes. `self_filtered` consistently keeps far lower FPR than `static` across all tested depths. |
-| `results/degraded_feedback/` | Does operator-feedback ACI remain useful under delayed/noisy feedback? | Yes. FPR remains low across delay and misclassification stress conditions, while F1 degrades gradually. |
+| `results/degraded_feedback/` | Does operator-feedback ACI remain useful under delayed/noisy feedback? | Yes. FPR remains low across delay and misclassification stress conditions, while F1 degrades gradually. Reported as a ten-seed grid (Table VI of the paper) and as a single-run grid. |
 
 ## Main Document
 See `ROBUSTNESS.md` for compact tables, assumptions, and interpretation text that is ready to cite in the paper supplement narrative.
